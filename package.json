@@ -1,0 +1,24 @@
+{
+  "name": "museum-platform",
+  "private": true,
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "backup": "node scripts/backup.mjs",
+    "backup:schedule": "node scripts/schedule-backup.mjs",
+    "restore:check": "node scripts/restore-check.mjs",
+    "test:browser": "playwright test",
+    "api:types": "openapi-typescript docs/api/openapi.yaml -o apps/web/src/generated/openapi.d.ts",
+    "build": "pnpm api:types && pnpm --filter @museum/api build && pnpm --filter @museum/web build",
+    "lint": "pnpm --recursive --if-present lint",
+    "test": "pnpm --recursive --if-present test",
+    "start": "node scripts/docker-compose.mjs up --build",
+    "stop": "node scripts/docker-compose.mjs down"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "openapi-typescript": "^7.13.0"
+  }
+}

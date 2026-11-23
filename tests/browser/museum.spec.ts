@@ -1,0 +1,106 @@
+import { test, expect } from '@playwright/test'
+import { randomUUID } from 'node:crypto'
+import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
+
+const sharp = createRequire(resolve('apps/api/package.json'))('sharp')
+
+test('anonymous visitors can search without a login and layout fits viewport', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.goto('/public?lang=vi')
+  await expect(page.getByRole('heading', { name: 'Những câu chuyện từ di sản' })).toBeVisible()
+  await page.getByLabel('Tên hoặc từ khóa hiện vật').fill('nonexistent-acceptance-keyword-739')
+  await page.getByRole('button', { name: 'Tìm kiếm' }).click()
+  await expect(page.getByText('Không tìm thấy hiện vật phù hợp. Hãy thử từ khóa khác.')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  expect(errors).toEqual([])
+  await page.screenshot({ path: `test-results/public-${test.info().project.name}.png`, fullPage: true })
+})
+
+test('invalid QR shows an error without leaking draft content', async ({ page }) => {
+  await page.goto('/qr/not-a-real-token')
+  await expect(page.getByRole('alert')).toContainText('QR not found')
+})
+
+test('admin can open the new editing workspace at mobile and desktop sizes', async ({ page }) => {
+  test.setTimeout(60000)
+  test.skip(!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD, 'Demo admin credentials are required')
+  const response = await page.request.post('/api/auth/login', { data: { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD } })
+  expect(response.ok()).toBe(true)
+  const created = await page.request.post('/api/artifacts', { data: { accessionNumber: `UI-SMOKE-${randomUUID()}`, title: 'Hồ sơ kiểm thử trình duyệt' } })
+  expect(created.ok()).toBe(true)
+  const artifact = (await created.json()).data
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  try {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Biên tập & xuất bản', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Nội dung hiện vật' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Trang khách tham quan' })).toBeVisible()
+  await expect(page.getByLabel('Hồ sơ hiện vật', { exact: true })).toBeVisible()
+  await page.getByLabel('Hồ sơ hiện vật', { exact: true }).selectOption(artifact.id)
+  await page.locator('input[type="file"]').setInputFiles({ name: 'browser-artifact.png', mimeType: 'image/png', buffer: await sharp({ create: { width: 4, height: 4, channels: 3, background: '#335544' } }).png().toBuffer() })
+  await expect(page.getByText('Sẵn sàng', { exact: true })).toBeVisible({ timeout: 20000 })
+  await page.getByLabel('Tiêu đề', { exact: true }).fill('Hiện vật trình duyệt')
+  await page.getByLabel('Tên công khai', { exact: true }).fill('Hiện vật kiểm chứng')
+  await page.getByLabel('Loại hiện vật', { exact: true }).fill('Đồ đồng')
+  await page.getByLabel('Nội dung', { exact: true }).fill('Nội dung kiểm thử upload và biên tập trên trình duyệt.')
+  await page.getByLabel('browser-artifact.png', { exact: true }).check()
+  await page.getByLabel('Alt text', { exact: true }).fill('Ảnh vuông màu xanh dùng kiểm thử')
+  await page.getByLabel('Chú thích', { exact: true }).fill('Ảnh kiểm thử')
+  await page.getByRole('button', { name: 'Lưu nháp', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Gửi duyệt', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Gửi duyệt', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Rút yêu cầu', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Rút yêu cầu', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Sửa nháp', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  expect(errors).toEqual([])
+  await page.screenshot({ path: `test-results/editor-${test.info().project.name}.png`, fullPage: true })
+  await page.getByRole('button',{name:'Kho tài nguyên số',exact:true}).click()
+  await expect(page.getByRole('heading',{name:'Kho tài nguyên số',exact:true})).toBeVisible()
+  await page.getByLabel('Loại tài nguyên',{exact:true}).selectOption('MODEL')
+  await expect(page.locator('.resource-card')).toHaveCount(1)
+  await expect(page.locator('model-viewer')).toHaveJSProperty('loaded',true,{timeout:20000})
+  await page.getByRole('button',{name:'Thông tin tài nguyên',exact:true}).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.getByRole('dialog').getByRole('button',{name:'Đóng',exact:true}).last().click()
+  await page.getByRole('button',{name:'Bộ sưu tập & câu chuyện',exact:true}).click()
+  await expect(page.getByRole('heading',{name:'Ký ức người lính và công tác hậu cần',exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'Báo cáo truy cập',exact:true}).click()
+  await expect(page.getByRole('heading',{name:'Theo ngày',exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'Nhập hồ sơ CSV',exact:true}).click()
+  await page.getByLabel('Nội dung CSV',{exact:true}).fill(`accessionNumber,title\nPREVIEW-${randomUUID()},Hồ sơ xem trước\nINVALID,\n`)
+  await page.getByRole('button',{name:'Kiểm tra / xem trước',exact:true}).click()
+  await expect(page.getByRole('heading',{name:/Kết quả: 1\/2 dòng hợp lệ/})).toBeVisible()
+  await page.getByRole('button',{name:'Cấu hình bảo tàng',exact:true}).click()
+  await expect(page.getByRole('heading',{name:'Cấu hình bảo tàng',exact:true})).toBeVisible()
+  await expect(page.getByLabel('Tên bảo tàng',{exact:true})).toHaveValue(/\S/)
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
+  expect(errors).toEqual([])
+  } finally {
+    test.setTimeout(test.info().timeout + 10000)
+    const archived = await page.request.delete(`/api/artifacts/${artifact.id}`, { data: { expectedVersion: artifact.version } })
+    expect(archived.ok()).toBe(true)
+  }
+})
+
+test('English multimedia and exhibition mode load real images, audio, video and GLB',async({page})=>{
+  const response=await page.request.get('/api/public/artifacts?locale=en&q=radio')
+  const artifact=(await response.json()).data[0]
+  test.skip(!artifact,'Historical demo content is required')
+  await page.goto(`/public/${artifact.artifactId}?lang=en`)
+  await expect(page.getByRole('heading',{name:'Illustrative field radio',exact:true}).first()).toBeVisible()
+  await page.locator('model-viewer').scrollIntoViewIfNeeded()
+  await expect(page.locator('model-viewer')).toHaveJSProperty('loaded',true,{timeout:20000})
+  await expect.poll(()=>page.locator('audio').evaluate((element:HTMLAudioElement)=>element.duration)).toBeGreaterThan(0)
+  await expect.poll(()=>page.locator('video').evaluate((element:HTMLVideoElement)=>element.duration)).toBeGreaterThan(0)
+  await page.locator('video').evaluate(async(element:HTMLVideoElement)=>{element.muted=true;await element.play()})
+  await expect.poll(()=>page.locator('video').evaluate((element:HTMLVideoElement)=>element.currentTime)).toBeGreaterThan(0)
+  await expect(page.getByRole('link',{name:/PDF/})).toBeVisible()
+  await page.getByRole('link',{name:'Open exhibition mode',exact:true}).click()
+  await expect(page.getByRole('button',{name:'Fullscreen',exact:true})).toBeVisible()
+  await expect(page.locator('.exhibition-stage img')).toBeVisible()
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
+})

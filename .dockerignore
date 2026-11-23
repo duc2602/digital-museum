@@ -1,0 +1,13 @@
+.git
+.venv
+node_modules
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+*.tsbuildinfo
+backups
+test-results
+playwright-report

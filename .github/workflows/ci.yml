@@ -1,0 +1,62 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Install, lint, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+          run_install: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Test
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      - name: API e2e
+        run: pnpm --filter @museum/api test:e2e
+      - name: Start integration stack
+        env:
+          ADMIN_EMAIL: ci-admin@example.test
+          ADMIN_PASSWORD: ci-only-ephemeral-password-7391
+        run: |
+          cp .env.example .env
+          docker compose --env-file .env -f infra/docker/docker-compose.yml up -d --build --wait
+          docker compose --env-file .env -f infra/docker/docker-compose.yml exec -T api pnpm --filter @museum/api db:seed
+          docker compose --env-file .env -f infra/docker/docker-compose.yml exec -T api pnpm --filter @museum/api db:seed:demo
+          docker compose --env-file .env -f infra/docker/docker-compose.yml exec -T api pnpm --filter @museum/api db:seed:history
+      - name: Real workflow acceptance
+        run: docker compose --env-file .env -f infra/docker/docker-compose.yml exec -T api pnpm --filter @museum/api test:acceptance
+      - name: Browser smoke tests
+        env:
+          ADMIN_EMAIL: ci-admin@example.test
+          ADMIN_PASSWORD: ci-only-ephemeral-password-7391
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:browser
+      - name: Integration logs on failure
+        if: failure()
+        run: docker compose -f infra/docker/docker-compose.yml logs --tail 100
+      - name: Stop integration stack
+        if: always()
+        run: docker compose -f infra/docker/docker-compose.yml down -v

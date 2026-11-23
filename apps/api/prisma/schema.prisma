@@ -1,0 +1,402 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid()) @db.Uuid
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  displayName  String        @map("display_name")
+  status       String        @default("ACTIVE")
+  version      Int           @default(1)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  deletedAt    DateTime?     @map("deleted_at")
+  roles        UserRole[]
+  sessions     UserSession[]
+  auditEvents  AuditEvent[]
+  artifacts    Artifact[] @relation("ArtifactCreator")
+  assignments  Artifact[] @relation("ArtifactAssignee")
+  mediaFiles MediaFile[]
+  uploadSessions UploadSession[]
+  revisions ArtifactRevision[]
+  workflowEvents WorkflowEvent[]
+  publications Publication[]
+  qrCodes QrCode[]
+  terms        Term[]
+  collections Collection[]
+
+  @@map("users")
+}
+
+model Role {
+  id          String           @id @default(uuid()) @db.Uuid
+  code        String           @unique
+  name        String
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(uuid()) @db.Uuid
+  code        String           @unique
+  description String
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model UserRole {
+  userId    String   @map("user_id") @db.Uuid
+  roleId    String   @map("role_id") @db.Uuid
+  grantedAt DateTime @default(now()) @map("granted_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  roleId       String     @map("role_id") @db.Uuid
+  permissionId String     @map("permission_id") @db.Uuid
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model UserSession {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt, expiresAt])
+  @@map("user_sessions")
+}
+
+model SystemSetting {
+  scope     String   @default("global")
+  key       String
+  value     Json
+  isSecret  Boolean  @default(false) @map("is_secret")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@id([scope, key])
+  @@map("system_settings")
+}
+
+model Catalog {
+  id        String   @id @default(uuid()) @db.Uuid
+  code      String   @unique
+  name      String
+  status    String   @default("ACTIVE")
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  terms     Term[]
+
+  @@map("catalogs")
+}
+
+model Term {
+  id            String             @id @default(uuid()) @db.Uuid
+  catalogId     String             @map("catalog_id") @db.Uuid
+  parentId      String?            @map("parent_id") @db.Uuid
+  code          String
+  status        String             @default("ACTIVE")
+  version       Int                @default(1)
+  createdBy     String             @map("created_by") @db.Uuid
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+  deletedAt     DateTime?          @map("deleted_at")
+  catalog       Catalog            @relation(fields: [catalogId], references: [id])
+  parent        Term?              @relation("TermHierarchy", fields: [parentId], references: [id])
+  children      Term[]             @relation("TermHierarchy")
+  creator       User               @relation(fields: [createdBy], references: [id])
+  translations  TermTranslation[]
+  artifactLinks ArtifactTerm[]
+
+  @@unique([catalogId, code])
+  @@index([catalogId, status, code])
+  @@index([parentId])
+  @@map("terms")
+}
+
+model TermTranslation {
+  termId      String   @map("term_id") @db.Uuid
+  locale      String
+  label       String
+  description String?
+  term        Term     @relation(fields: [termId], references: [id], onDelete: Cascade)
+
+  @@id([termId, locale])
+  @@map("term_translations")
+}
+
+model Artifact {
+  id              String              @id @default(uuid()) @db.Uuid
+  accessionNumber String              @unique @map("accession_number")
+  status          String              @default("DRAFT")
+  createdBy       String              @map("created_by") @db.Uuid
+  assignedTo      String?             @map("assigned_to") @db.Uuid
+  createdAt       DateTime            @default(now()) @map("created_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+  deletedAt       DateTime?           @map("deleted_at")
+  version         Int                 @default(1)
+  metadata Json @default("{}")
+  collectionLinks CollectionArtifact[]
+  visits PublicVisit[]
+  creator         User                @relation("ArtifactCreator", fields: [createdBy], references: [id])
+  assignee        User?               @relation("ArtifactAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
+  mediaFiles MediaFile[]
+  revisions ArtifactRevision[]
+  publications Publication[]
+  qrCode QrCode?
+  translations    ArtifactTranslation[]
+  terms           ArtifactTerm[]
+
+  @@index([status, updatedAt, id])
+  @@map("artifacts")
+}
+
+model ArtifactTranslation {
+  artifactId        String   @map("artifact_id") @db.Uuid
+  locale            String
+  title             String
+  descriptionFormat String   @default("prosemirror_json") @map("description_format")
+  descriptionRich   Json     @map("description_rich")
+  descriptionText   String   @default("") @map("description_text")
+  artifact          Artifact @relation(fields: [artifactId], references: [id], onDelete: Cascade)
+
+  @@id([artifactId, locale])
+  @@index([locale])
+  @@map("artifact_translations")
+}
+
+model ArtifactTerm {
+  artifactId String   @map("artifact_id") @db.Uuid
+  termId     String   @map("term_id") @db.Uuid
+  assignedBy String   @map("assigned_by") @db.Uuid
+  artifact   Artifact @relation(fields: [artifactId], references: [id], onDelete: Cascade)
+  term       Term     @relation(fields: [termId], references: [id])
+
+  @@id([artifactId, termId])
+  @@index([termId])
+  @@map("artifact_terms")
+}
+
+model AuditEvent {
+  id               String   @id @default(uuid()) @db.Uuid
+  actorType        String   @default("USER") @map("actor_type")
+  actorId          String?  @map("actor_id") @db.Uuid
+  action           String
+  resourceType     String   @map("resource_type")
+  resourceId       String   @map("resource_id") @db.Uuid
+  correlationId    String?  @map("correlation_id")
+  redactedChanges  Json?    @map("redacted_changes")
+  occurredAt       DateTime @default(now()) @map("occurred_at")
+  actor             User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([resourceType, resourceId, occurredAt])
+  @@index([actorId, occurredAt])
+  @@index([correlationId])
+  @@map("audit_events")
+}
+
+model MediaFile {
+  id String @id @default(uuid()) @db.Uuid
+  artifactId String @map("artifact_id") @db.Uuid
+  uploadedBy String @map("uploaded_by") @db.Uuid
+  objectKey String @unique @map("object_key")
+  originalName String @map("original_name")
+  declaredMime String @map("declared_mime")
+  detectedMime String? @map("detected_mime")
+  byteSize BigInt @map("byte_size")
+  checksumSha256 String @map("checksum_sha256")
+  status String @default("PENDING_UPLOAD")
+  kind String @default("IMAGE")
+  title String @default("")
+  description String @default("")
+  credit String @default("")
+  license String @default("")
+  sourceUrl String @default("") @map("source_url")
+  externalUrl String? @map("external_url")
+  durationSeconds Float? @map("duration_seconds")
+  version Int @default(1)
+  rejectionReason String? @map("rejection_reason")
+  createdAt DateTime @default(now()) @map("created_at")
+  finalizedAt DateTime? @map("finalized_at")
+  artifact Artifact @relation(fields: [artifactId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  uploader User @relation(fields: [uploadedBy], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  session UploadSession?
+  job MediaJob?
+  revisionLinks RevisionMedia[]
+  collectionLinks CollectionMedia[]
+  @@index([artifactId, status])
+  @@index([kind, status])
+  @@unique([artifactId, externalUrl])
+  @@map("media_files")
+}
+
+model UploadSession {
+  id String @id @default(uuid()) @db.Uuid
+  mediaId String @unique @map("media_id") @db.Uuid
+  actorId String @map("actor_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz
+  status String
+  media MediaFile @relation(fields: [mediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@map("upload_sessions")
+}
+
+model MediaJob {
+  mediaId String @id @map("media_id") @db.Uuid
+  completedAt DateTime? @map("completed_at") @db.Timestamptz
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  media MediaFile @relation(fields: [mediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@map("media_jobs")
+}
+
+model ArtifactRevision {
+  id String @id @default(uuid()) @db.Uuid
+  artifactId String @map("artifact_id") @db.Uuid
+  locale String @default("vi")
+  revisionNumber Int @map("revision_number")
+  title String
+  publicName String @map("public_name")
+  descriptionText String @map("description_text")
+  artifactType String @default("") @map("artifact_type")
+  createdBy String @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+  status String @default("DRAFT")
+  version Int @default(1)
+  metadata Json @default("{}")
+  artifact Artifact @relation(fields: [artifactId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  creator User @relation(fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  media RevisionMedia[]
+  events WorkflowEvent[]
+  publications Publication[]
+  @@unique([artifactId, locale, revisionNumber])
+  @@map("artifact_revisions")
+}
+
+model RevisionMedia {
+  revisionId String @map("revision_id") @db.Uuid
+  mediaId String @map("media_id") @db.Uuid
+  caption String @default("")
+  altText String @map("alt_text")
+  displayOrder Int @map("display_order")
+  revision ArtifactRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  media MediaFile @relation(fields: [mediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@id([revisionId, mediaId])
+  @@unique([revisionId, displayOrder])
+  @@map("revision_media")
+}
+
+model WorkflowEvent {
+  id String @id @default(uuid()) @db.Uuid
+  revisionId String @map("revision_id") @db.Uuid
+  fromStatus String? @map("from_status")
+  toStatus String @map("to_status")
+  actorId String @map("actor_id") @db.Uuid
+  reason String?
+  occurredAt DateTime @default(now()) @map("occurred_at")
+  revision ArtifactRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  actor User @relation(fields: [actorId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@index([revisionId, occurredAt(sort: Desc)])
+  @@map("workflow_events")
+}
+
+model Publication {
+  id String @id @default(uuid()) @db.Uuid
+  artifactId String @map("artifact_id") @db.Uuid
+  revisionId String @map("revision_id") @db.Uuid
+  locale String @default("vi")
+  status String @default("PUBLISHED")
+  publishedBy String @map("published_by") @db.Uuid
+  publishedAt DateTime @default(now()) @map("published_at")
+  unpublishedAt DateTime? @map("unpublished_at")
+  unpublishReason String? @map("unpublish_reason")
+  artifact Artifact @relation(fields: [artifactId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  revision ArtifactRevision @relation(fields: [revisionId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  publisher User @relation(fields: [publishedBy], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  // Partial unique index for PUBLISHED rows is maintained by SQL migration.
+  @@map("publications")
+}
+
+model QrCode {
+  id String @id @default(uuid()) @db.Uuid
+  artifactId String @unique @map("artifact_id") @db.Uuid
+  token String @unique
+  createdBy String @map("created_by") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+  artifact Artifact @relation(fields: [artifactId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  creator User @relation(fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@map("qr_codes")
+}
+
+model Collection {
+  id String @id @default(uuid()) @db.Uuid
+  code String @unique
+  title String
+  titleEn String @default("") @map("title_en")
+  description String @default("")
+  descriptionEn String @default("") @map("description_en")
+  createdBy String @map("created_by") @db.Uuid
+  status String @default("DRAFT")
+  version Int @default(1)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  creator User @relation(fields: [createdBy], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  artifacts CollectionArtifact[]
+  media CollectionMedia[]
+  @@map("collections")
+}
+
+model CollectionArtifact {
+  collectionId String @map("collection_id") @db.Uuid
+  artifactId String @map("artifact_id") @db.Uuid
+  displayOrder Int @map("display_order")
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  artifact Artifact @relation(fields: [artifactId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@id([collectionId, artifactId])
+  @@unique([collectionId, displayOrder])
+  @@map("collection_artifacts")
+}
+
+model PublicVisit {
+  id String @id @default(uuid()) @db.Uuid
+  artifactId String @map("artifact_id") @db.Uuid
+  kind String
+  occurredAt DateTime @default(now()) @map("occurred_at") @db.Timestamptz
+  artifact Artifact @relation(fields: [artifactId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@index([occurredAt, kind])
+  @@index([artifactId])
+  @@map("public_visits")
+}
+
+model CollectionMedia {
+  collectionId String @map("collection_id") @db.Uuid
+  mediaId String @map("media_id") @db.Uuid
+  displayOrder Int @map("display_order")
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  media MediaFile @relation(fields: [mediaId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@id([collectionId, mediaId])
+  @@unique([collectionId, displayOrder])
+  @@map("collection_media")
+}

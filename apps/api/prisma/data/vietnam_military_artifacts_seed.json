@@ -1,0 +1,766 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "Vietnam Military Weapons & Equipment Digital Museum Seed Data",
+  "total_items": 15,
+  "eras": [
+    {
+      "slug": "co-dai-trung-dai",
+      "name": "Thời kỳ Cổ đại – Trung đại",
+      "period": "Thế kỷ III TCN – Thế kỷ XVIII",
+      "order": 1
+    },
+    {
+      "slug": "khang-chien-chong-phap",
+      "name": "Kháng chiến chống Pháp",
+      "period": "1945 – 1954",
+      "order": 2
+    },
+    {
+      "slug": "khang-chien-chong-my",
+      "name": "Kháng chiến chống Mỹ",
+      "period": "1954 – 1975",
+      "order": 3
+    }
+  ],
+  "categories": [
+    {
+      "slug": "vu-khi-tho-so-can-chien",
+      "name": "Vũ khí thô sơ & Cận chiến"
+    },
+    {
+      "slug": "vu-khi-bo-binh",
+      "name": "Vũ khí bộ binh & Hỏa lực cá nhân"
+    },
+    {
+      "slug": "phao-binh-ten-lua",
+      "name": "Pháo binh & Tên lửa phòng không"
+    },
+    {
+      "slug": "khi-tai-co-gioi-khong-hai-quan",
+      "name": "Khí tài cơ giới, Không quân & Hải quân"
+    },
+    {
+      "slug": "hau-can-chi-huy",
+      "name": "Trang bị hậu cần & Chỉ huy"
+    }
+  ],
+  "artifacts": [
+    {
+      "code": "VN-ANC-001",
+      "slug": "lay-no-co-loa",
+      "name": "Lẫy nỏ Cổ Loa (Nỏ thần An Dương Vương)",
+      "category_slug": "vu-khi-tho-so-can-chien",
+      "era_slug": "co-dai-trung-dai",
+      "year_or_period": "Thế kỷ III TCN",
+      "origin": "Âu Lạc (Việt Nam cổ đại)",
+      "is_national_treasure": true,
+      "current_location": "Khu di tích Cổ Loa / Bảo tàng Lịch sử Quốc gia",
+      "coordinates": {
+        "lat": 21.1136,
+        "lng": 105.8732
+      },
+      "specifications": {
+        "material": "Đồng thau đúc nguyên khối",
+        "components": "Thân lẫy, cần giữ dây cung, chốt ngang, cò bấm",
+        "ammunition": "Mũi tên đồng ba cạnh",
+        "mechanism": "Bắn liên châu nhiều mũi tên cùng lúc"
+      },
+      "summary": "Bộ phận cò và giữ dây bằng đồng thau của loại nỏ liên châu nổi tiếng thời Âu Lạc.",
+      "historical_story": "Gắn liền với truyền thuyết Tướng quân Cao Lỗ chế tạo 'Linh Quang Kim Quy Thần Cơ' giúp vua An Dương Vương đánh bại quân xâm lược nhà Tần. Các cuộc khai quật khảo cổ tại thành Cổ Loa đã tìm thấy hàng vạn mũi tên đồng ba cạnh cùng nhiều lẫy nỏ thật, chứng minh trình độ luyện kim và kỹ thuật chế tác vũ khí vượt trội của người Việt cổ.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-ANC-001-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-ANC-001.glb",
+        "audio_guide_url": "/assets/audio/VN-ANC-001.mp3",
+        "suggested_interaction": "Exploded View (Bóc tách cơ chế hoạt động của lẫy nỏ)"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Cần giữ dây cung",
+          "description": "Thiết kế ngàm chịu lực căng lớn giúp giữ nhiều dây hoặc nhiều mũi tên đồng thời.",
+          "position": [
+            0.0,
+            0.05,
+            0.02
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Cò bấm kích hoạt",
+          "description": "Cơ cấu đòn bẩy bằng đồng đúc chính xác, chỉ cần lực bóp nhẹ để giải phóng toàn bộ loạt tên.",
+          "position": [
+            0.0,
+            -0.04,
+            -0.03
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-ANC-002",
+      "slug": "trong-dong-ngoc-lu",
+      "name": "Trống đồng Ngọc Lũ",
+      "category_slug": "hau-can-chi-huy",
+      "era_slug": "co-dai-trung-dai",
+      "year_or_period": "Thế kỷ III – II TCN",
+      "origin": "Văn hóa Đông Sơn (Việt Nam)",
+      "is_national_treasure": true,
+      "current_location": "Bảo tàng Lịch sử Quốc gia (Hà Nội)",
+      "coordinates": {
+        "lat": 21.0247,
+        "lng": 105.8597
+      },
+      "specifications": {
+        "diameter": "79 cm",
+        "height": "63 cm",
+        "weight": "86 kg",
+        "material": "Hợp kim đồng - thiếc - chì"
+      },
+      "summary": "Hiện vật tiêu biểu nhất của văn hóa Đông Sơn, vừa là nhạc khí nghi lễ vừa là khí tài truyền hiệu lệnh quân sự.",
+      "historical_story": "Ngoài chức năng trong các nghi lễ cộng đồng, tiếng trống đồng vang xa hàng dặm đóng vai trò như hệ thống thông tin liên lạc và hiệu lệnh xung trận tối quan trọng của quân đội thời Hùng Vương – Hai Bà Trưng, giúp tập hợp binh sĩ và khích lệ tinh thần chiến đấu trên chiến trường sông nước.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-ANC-002-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-ANC-002.glb",
+        "audio_guide_url": "/assets/audio/VN-ANC-002.mp3",
+        "suggested_interaction": "360° Surface Inspection (Soi chi tiết hoa văn chiến binh trên mặt trống)"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Mặt trời 14 tia",
+          "description": "Trung tâm mặt trống khắc họa ngôi sao 14 cánh tượng trưng cho ánh sáng và quyền uy tối cao.",
+          "position": [
+            0.0,
+            0.315,
+            0.0
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Hoa văn chiến binh & thuyền chiến",
+          "description": "Khắc họa cảnh các chiến binh đội mũ lông chim cầm giáo, rìu chiến trên thuyền.",
+          "position": [
+            0.25,
+            0.315,
+            0.15
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-MED-003",
+      "slug": "coc-go-bach-dang",
+      "name": "Cọc gỗ Bạch Đằng",
+      "category_slug": "vu-khi-tho-so-can-chien",
+      "era_slug": "co-dai-trung-dai",
+      "year_or_period": "Năm 938 & Năm 1288",
+      "origin": "Đại Việt",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Bạch Đằng (Quảng Ninh) / Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 20.9383,
+        "lng": 106.7919
+      },
+      "specifications": {
+        "material": "Gỗ lim, sến, táu nguyên thân",
+        "length": "2,0 m – 3,2 m",
+        "diameter": "20 cm – 30 cm",
+        "treatment": "Đẽo nhọn đầu, vát chéo và nung lửa chống mục"
+      },
+      "summary": "Vũ khí trận địa thủy chiến kết hợp nghệ thuật quân sự với quy luật thủy triều.",
+      "historical_story": "Cọc được đóng ngầm thành bãi dày đặc dưới lòng sông Bạch Đằng để nhử thuyền chiến của quân Nam Hán (năm 938 dưới thời Ngô Quyền) và quân Nguyên Mông (năm 1288 dưới sự chỉ huy của Hưng Đạo Đại Vương Trần Quốc Tuấn) sa vào bãi cọc khi thủy triều rút, tạo nên hai chiến thắng thủy chiến vĩ đại bậc nhất lịch sử dân tộc.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-MED-003-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-MED-003.glb",
+        "audio_guide_url": "/assets/audio/VN-MED-003.mp3",
+        "suggested_interaction": "Tidal Simulation (Mô phỏng mực nước thủy triều lên xuống)"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Đầu cọc vát nhọn nung lửa",
+          "description": "Được vát nhọn và hun cháy bề mặt để tăng độ cứng xuyên thủng đáy thuyền gỗ.",
+          "position": [
+            0.0,
+            1.1,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-MED-004",
+      "slug": "sung-hoa-ho-tay-son",
+      "name": "Súng Hỏa hổ thời Tây Sơn",
+      "category_slug": "vu-khi-tho-so-can-chien",
+      "era_slug": "co-dai-trung-dai",
+      "year_or_period": "Cuối thế kỷ XVIII (1789)",
+      "origin": "Nhà Tây Sơn (Việt Nam)",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Quang Trung (Bình Định) / Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 13.9175,
+        "lng": 108.9167
+      },
+      "specifications": {
+        "material": "Ống đồng hoặc tre bọc da và đai kim loại",
+        "length": "0,8 m – 1,2 m",
+        "fuel": "Hỗn hợp thuốc súng, nhựa thông và dầu rái",
+        "effective_range": "10 m – 15 m"
+      },
+      "summary": "Hỏa khí phun lửa cầm tay sơ khai tạo sức uy hiếp tâm lý và sát thương cao ở cự ly gần.",
+      "historical_story": "Là vũ khí đặc trưng của bộ binh Tây Sơn. Trong chiến dịch đại phá quân Thanh mùa xuân Kỷ Dậu 1789 (trận Ngọc Hồi – Đống Đa), quân Tây Sơn dùng hỏa hổ đánh cận chiến vào đội hình kỵ binh và bộ binh địch, tạo ra những luồng lửa dữ dội khiến quân Thanh hoảng loạn tan vỡ.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-MED-004-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-MED-004.glb",
+        "audio_guide_url": "/assets/audio/VN-MED-004.mp3",
+        "suggested_interaction": "Flame Mechanism Visualization (Diễn họa luồng phun lửa)"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Miệng ống phun lửa",
+          "description": "Đầu ống loe nhẹ giúp luồng lửa và khói độc tỏa rộng khi đánh giáp lá cà.",
+          "position": [
+            0.0,
+            0.05,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-FR-005",
+      "slug": "bom-ba-cang",
+      "name": "Bom ba càng",
+      "category_slug": "vu-khi-tho-so-can-chien",
+      "era_slug": "khang-chien-chong-phap",
+      "year_or_period": "1946",
+      "origin": "Quân giới Việt Nam (Cải tiến từ mẫu Lunge Mine)",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 21.0333,
+        "lng": 105.84
+      },
+      "specifications": {
+        "explosive_weight": "7 kg – 10 kg (thuốc nổ hình phễu)",
+        "pole_length": "1,2 m – 1,5 m",
+        "detonator": "Ngòi nổ chạm nổ khi cả 3 thanh sắt tiếp xúc mục tiêu",
+        "armor_penetration": "Xuyên thủng giáp xe tăng hạng nhẹ và trung bình"
+      },
+      "summary": "Vũ khí chống tăng cận chiến gắn liền với biểu tượng Quyết tử quân Hà Nội năm 1946.",
+      "historical_story": "Trong những ngày đầu Toàn quốc kháng chiến mùa đông năm 1946 tại Hà Nội, khi chưa có pháo chống tăng, các chiến sĩ Quyết tử quân đã ôm bom ba càng lao thẳng vào xe tăng và xe thiết giáp Pháp để kích nổ, chấp nhận hy sinh anh dũng nhằm chặn đứng bước tiến cơ giới của địch.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-FR-005-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-FR-005.glb",
+        "audio_guide_url": "/assets/audio/VN-FR-005.mp3",
+        "suggested_interaction": "Hotspot Inspection & Historical Audio"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Ba càng kích nổ",
+          "description": "Ba thanh sắt nhô ra phía trước đảm bảo khối thuốc nổ lõm cách vỏ thép một khoảng tiêu chuẩn để tạo luồng xuyên tối ưu.",
+          "position": [
+            0.0,
+            0.0,
+            0.7
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Bầu thuốc nổ hình phễu",
+          "description": "Áp dụng nguyên lý hiệu ứng nổ lõm (Munroe effect) tập trung năng lượng xuyên thép.",
+          "position": [
+            0.0,
+            0.0,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-FR-006",
+      "slug": "sung-bazooka-viet-nam-1947",
+      "name": "Súng Bazooka Việt Nam (Chế tạo năm 1947)",
+      "category_slug": "vu-khi-bo-binh",
+      "era_slug": "khang-chien-chong-phap",
+      "year_or_period": "1947",
+      "origin": "Nha Nghiên cứu Kỹ thuật – Cục Quân giới Việt Nam",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 20.9167,
+        "lng": 105.6833
+      },
+      "specifications": {
+        "caliber": "60 mm",
+        "length": "1,35 m",
+        "weight": "6,0 kg",
+        "armor_penetration": "75 mm thép đồng nhất",
+        "effective_range": "50 m – 100 m"
+      },
+      "summary": "Súng chống tăng không giật đầu tiên do ngành Quân giới Việt Nam tự nghiên cứu và chế tạo thành công.",
+      "historical_story": "Do Kỹ sư Trần Đại Nghĩa cùng các cộng sự nghiên cứu, chế tạo thành công tại núi rừng Việt Bắc từ những vật liệu thô sơ. Súng lần đầu ra quân tại trận Chùa Trầm (Hà Tây) tháng 3/1947, bắn cháy 2 xe tăng Pháp, mở ra bước ngoặt về khả năng tự chủ vũ khí của Quân đội Nhân dân Việt Nam.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-FR-006-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-FR-006.glb",
+        "audio_guide_url": "/assets/audio/VN-FR-006.mp3",
+        "suggested_interaction": "Side-by-Side Comparison với Bazooka M1 Mỹ"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Ống phóng thép 60mm",
+          "description": "Chế tạo từ ống thép công nghiệp được gia công lại chính xác trong điều kiện công binh xưởng dã chiến.",
+          "position": [
+            0.0,
+            0.05,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-FR-007",
+      "slug": "sung-khong-giat-skz-60",
+      "name": "Súng không giật SKZ-60",
+      "category_slug": "phao-binh-ten-lua",
+      "era_slug": "khang-chien-chong-phap",
+      "year_or_period": "1949",
+      "origin": "Cục Quân giới Việt Nam",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 22.15,
+        "lng": 105.8333
+      },
+      "specifications": {
+        "caliber": "60 mm",
+        "total_weight": "26 kg (có thể tháo rời mang vác)",
+        "warhead_weight": "8 kg",
+        "penetration": "Xuyên thủng tường bê tông cốt thép dày 60 cm"
+      },
+      "summary": "Vũ khí công kiên uy lực lớn được mệnh danh là 'khắc tinh của lô cốt Pháp'.",
+      "historical_story": "Được Kỹ sư Trần Đại Nghĩa và nhóm nghiên cứu thiết kế riêng cho địa hình rừng núi Việt Nam. Nhờ nguyên lý triệt tiêu lực giật bằng loa phụt khí phía sau, SKZ có trọng lượng nhẹ, dễ tháo rời để bộ đội vác lên điểm cao bắn thẳng vào các lô cốt kiên cố của Pháp trong chiến dịch Biên giới (1950) và Hòa Bình (1951).",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-FR-007-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-FR-007.glb",
+        "audio_guide_url": "/assets/audio/VN-FR-007.mp3",
+        "suggested_interaction": "Recoil-less Gas Flow Simulation"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Loa phụt khí phía sau",
+          "description": "Phụt một phần khí thuốc về phía sau để cân bằng phản lực, giúp súng không bị giật lùi khi khai hỏa.",
+          "position": [
+            0.0,
+            0.1,
+            -0.6
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-FR-008",
+      "slug": "xe-dap-tho-dien-bien-phu",
+      "name": "Xe đạp thồ Điện Biên Phủ (Xe của ông Ma Văn Thắng)",
+      "category_slug": "hau-can-chi-huy",
+      "era_slug": "khang-chien-chong-phap",
+      "year_or_period": "1954",
+      "origin": "Khung xe Peugeot (Pháp) – Cải tiến bởi dân công Việt Nam",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Chiến thắng Lịch sử Điện Biên Phủ / Bảo tàng LSQS Việt Nam",
+      "coordinates": {
+        "lat": 21.386,
+        "lng": 103.023
+      },
+      "specifications": {
+        "base_model": "Xe đạp Peugeot (Pháp)",
+        "modifications": "Gia cố khung tre/gỗ, lắp tay ngai lái và cọc thồ giữ thăng bằng",
+        "record_payload": "352 kg (gấp hơn 10 lần xe đạp thường)"
+      },
+      "summary": "Phương tiện vận tải thô sơ tạo nên kỳ tích hậu cần đánh bại hệ thống tiếp vận đường không của Pháp.",
+      "historical_story": "Hơn 20.000 chiếc xe đạp thồ của lực lượng dân công hỏa tuyến đã vượt qua đèo Pha Đin, dốc Tà Lài dưới mưa bom bão đạn để vận chuyển lương thực và đạn pháo. Kỷ lục thuộc về dân công Ma Văn Thắng (Phú Thọ) với mức thồ lên tới 352 kg mỗi chuyến, góp phần quyết định vào chiến thắng Điện Biên Phủ.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-FR-008-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-FR-008.glb",
+        "audio_guide_url": "/assets/audio/VN-FR-008.mp3",
+        "suggested_interaction": "Interactive Supply Route Map (Bản đồ tuyến đường tiếp vận)"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Tay ngai điều khiển",
+          "description": "Thanh tre buộc nối dài vào ghi-đông giúp dân công dễ dàng giữ lái và phanh khi dắt xe nặng lên xuống dốc.",
+          "position": [
+            0.2,
+            0.9,
+            0.3
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Cọc thồ gia cố",
+          "description": "Thanh gỗ chống đứng giúp giữ xe không bị đổ khi dừng nghỉ giữa dốc núi.",
+          "position": [
+            -0.15,
+            0.5,
+            -0.2
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-FR-009",
+      "slug": "luu-phao-105mm-m2a1",
+      "name": "Lựu pháo 105mm M2A1 (Khẩu pháo đánh trận Him Lam)",
+      "category_slug": "phao-binh-ten-lua",
+      "era_slug": "khang-chien-chong-phap",
+      "year_or_period": "1954",
+      "origin": "Mỹ sản xuất (Chiến lợi phẩm từ quân Pháp & viện trợ)",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 21.4015,
+        "lng": 103.0312
+      },
+      "specifications": {
+        "caliber": "105 mm",
+        "combat_weight": "2.260 kg",
+        "max_range": "11,2 km",
+        "rate_of_fire": "3 – 4 phát/phút",
+        "crew": "8 pháo thủ"
+      },
+      "summary": "Khẩu lựu pháo nặng hơn 2 tấn được bộ đội kéo tay vượt núi vào trận địa Điện Biên Phủ.",
+      "historical_story": "Bộ đội Pháo binh Việt Nam đã dùng sức người kéo những khẩu pháo nặng hơn 2 tấn vượt qua những dốc núi dựng đứng để đưa vào hầm pháo ngụy trang bí mật trên các sườn núi bao quanh lòng chảo Điện Biên Phủ. Chiều 13/3/1954, loạt đạn mở màn của lựu pháo 105mm đã giáng đòn sấm sét vào cứ điểm Him Lam.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-FR-009-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-FR-009.glb",
+        "audio_guide_url": "/assets/audio/VN-FR-009.mp3",
+        "suggested_interaction": "3D Scale Reference & Bunker Diagram"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Nòng pháo 105mm",
+          "description": "Tầm bắn 11,2 km cho phép khống chế toàn bộ sân bay Mường Thanh từ các sườn núi xung quanh.",
+          "position": [
+            0.0,
+            0.8,
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-US-010",
+      "slug": "sung-chong-tang-b41",
+      "name": "Súng chống tăng B41 (RPG-7)",
+      "category_slug": "vu-khi-bo-binh",
+      "era_slug": "khang-chien-chong-my",
+      "year_or_period": "1967 – 1975",
+      "origin": "Liên Xô viện trợ",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 16.75,
+        "lng": 107.1833
+      },
+      "specifications": {
+        "barrel_caliber": "40 mm",
+        "warhead_caliber": "85 mm",
+        "length": "95 cm",
+        "weight": "6,3 kg",
+        "effective_range": "300 m – 500 m",
+        "armor_penetration": "260 mm – 320 mm thép đồng nhất"
+      },
+      "summary": "Vũ khí hỏa lực chống tăng vác vai chủ lực của bộ binh Việt Nam trong kháng chiến chống Mỹ.",
+      "historical_story": "B41 trở thành vũ khí tiêu chuẩn gắn liền với hình ảnh người chiến sĩ Giải phóng quân. Nhờ trọng lượng nhẹ, cơ động cao và sức xuyên giáp vượt trội, B41 giúp bộ binh Việt Nam hóa giải hiệu quả chiến thuật 'Thiết xa vận' (sử dụng xe tăng M48 và thiết giáp M113) của Mỹ - VNCH trên khắp chiến trường miền Nam.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-US-010-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-US-010.glb",
+        "audio_guide_url": "/assets/audio/VN-US-010.mp3",
+        "suggested_interaction": "Warhead Cutaway & Range Spec"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Đầu đạn lõm PG-7V",
+          "description": "Đường kính 85mm với động cơ tên lửa tăng tốc giúp tăng tầm bắn và độ chính xác.",
+          "position": [
+            0.0,
+            0.05,
+            0.55
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Kính ngắm quang học PGO-7",
+          "description": "Hỗ trợ lấy đường ngắm chuẩn xác theo khoảng cách và tốc độ di chuyển của mục tiêu.",
+          "position": [
+            -0.06,
+            0.12,
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-US-011",
+      "slug": "sung-tieu-lien-ak-47",
+      "name": "Súng tiểu liên AK-47",
+      "category_slug": "vu-khi-bo-binh",
+      "era_slug": "khang-chien-chong-my",
+      "year_or_period": "1960 – 1975",
+      "origin": "Liên Xô / Trung Quốc viện trợ",
+      "is_national_treasure": false,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 16.0544,
+        "lng": 108.2022
+      },
+      "specifications": {
+        "caliber": "7,62x39 mm",
+        "length": "87 cm",
+        "weight": "4,3 kg (đầy đạn)",
+        "rate_of_fire": "600 phát/phút (lý thuyết)",
+        "magazine_capacity": "30 viên",
+        "effective_range": "300 m – 400 m"
+      },
+      "summary": "Súng trường tấn công huyền thoại nổi tiếng về độ bền bỉ trong điều kiện chiến trường rừng nhiệt đới.",
+      "historical_story": "Trong môi trường rừng núi ẩm ướt, bùn lầy của chiến trường Việt Nam, AK-47 chứng tỏ độ tin cậy tuyệt đối, ít hóc đạn và uy lực đạn 7,62mm mạnh mẽ, trở thành vũ khí cá nhân gắn bó mật thiết với người lính Việt Nam suốt cuộc kháng chiến chống Mỹ.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-US-011-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-US-011.glb",
+        "audio_guide_url": "/assets/audio/VN-US-011.mp3",
+        "suggested_interaction": "Side-by-Side Comparison (AK-47 vs M16)"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Hộp tiếp đạn cong 30 viên",
+          "description": "Thiết kế cong đặc trưng phù hợp với hình dạng vỏ đạn 7,62x39mm hình côn.",
+          "position": [
+            0.0,
+            -0.15,
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-US-012",
+      "slug": "ten-lua-phong-khong-sam-2",
+      "name": "Tổ hợp Tên lửa phòng không SAM-2 (S-75 Dvina)",
+      "category_slug": "phao-binh-ten-lua",
+      "era_slug": "khang-chien-chong-my",
+      "year_or_period": "1965 – 1975 (Đỉnh cao 12/1972)",
+      "origin": "Liên Xô viện trợ",
+      "is_national_treasure": true,
+      "current_location": "Bảo tàng Phòng không – Không quân / Bảo tàng LSQS Việt Nam",
+      "coordinates": {
+        "lat": 20.9985,
+        "lng": 105.8295
+      },
+      "specifications": {
+        "missile_length": "10,6 m",
+        "diameter": "0,65 m",
+        "launch_weight": "2.300 kg",
+        "max_altitude": "25 km – 27 km",
+        "max_speed": "Mach 3,5",
+        "guidance": "Dẫn đường bằng lệnh vô tuyến từ đài radar mặt đất"
+      },
+      "summary": "'Rồng lửa Thăng Long' lập kỳ tích bắn rơi 29 pháo đài bay B-52 trong chiến dịch Điện Biên Phủ trên không.",
+      "historical_story": "Đối mặt với hệ thống gây nhiễu điện tử dày đặc của Không quân Mỹ cuối năm 1972, Bộ đội Tên lửa Việt Nam đã sáng tạo ra cách đánh độc đáo ('vạch nhiễu tìm thù'), điều khiển tên lửa SAM-2 đánh chặn chính xác ở độ cao lớn, bắn rơi 29 chiếc B-52 trong 12 ngày đêm bảo vệ bầu trời Hà Nội.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-US-012-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-US-012.glb",
+        "audio_guide_url": "/assets/audio/VN-US-012.mp3",
+        "suggested_interaction": "3D Intercept Trajectory Simulation"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Đầu đạn phân mảnh 200 kg",
+          "description": "Chứa hàng nghìn mảnh thép định hình, kích nổ bằng ngòi nổ vô tuyến cận đích khi tiếp cận mục tiêu.",
+          "position": [
+            0.0,
+            0.3,
+            4.2
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Tầng đẩy khởi tốc nhiên liệu rắn",
+          "description": "Cung cấp gia tốc cực lớn trong những giây đầu rời bệ phóng.",
+          "position": [
+            0.0,
+            0.3,
+            -4.0
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-US-013",
+      "slug": "may-bay-tiem-kich-mig-21-4324",
+      "name": "Máy bay Tiêm kích MiG-21 số hiệu 4324",
+      "category_slug": "khi-tai-co-gioi-khong-hai-quan",
+      "era_slug": "khang-chien-chong-my",
+      "year_or_period": "1967",
+      "origin": "Liên Xô viện trợ",
+      "is_national_treasure": true,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 21.0335,
+        "lng": 105.8402
+      },
+      "specifications": {
+        "length": "15,76 m",
+        "wingspan": "7,15 m",
+        "max_speed": "2.175 km/h (Mach 2.05)",
+        "service_ceiling": "19.000 m",
+        "armament": "2 tên lửa không đối không K-13 (AA-2 Atoll)"
+      },
+      "summary": "Chiếc tiêm kích huyền thoại của Trung đoàn Không quân 921 mang 14 ngôi sao đỏ chiến công.",
+      "historical_story": "Thuộc biên chế Trung đoàn Không quân Sao Đỏ (921), chiếc MiG-21 mang số hiệu 4324 đã được 9 phi công Việt Nam (trong đó có Anh hùng Nguyễn Văn Cốc, Phạm Thanh Ngân) thay phiên điều khiển xuất kích chiến đấu, bắn hạ 14 máy bay hiện đại của Mỹ, được sơn 14 ngôi sao đỏ trên mũi máy bay.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-US-013-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-US-013.glb",
+        "audio_guide_url": "/assets/audio/VN-US-013.mp3",
+        "suggested_interaction": "Cockpit Inspection & 14 Red Stars Detail"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "14 ngôi sao đỏ chiến công",
+          "description": "Mỗi ngôi sao đỏ sơn bên mạn mũi máy bay đại diện cho một máy bay Mỹ bị bắn hạ bởi chiếc 4324.",
+          "position": [
+            0.45,
+            0.2,
+            4.8
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Cánh tam giác (Delta Wing)",
+          "description": "Thiết kế khí động học giúp máy bay đạt tốc độ siêu thanh Mach 2 và khả năng cơ động leo cao nhanh.",
+          "position": [
+            2.2,
+            0.0,
+            -1.5
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-US-014",
+      "slug": "tau-van-tai-khong-so-hq-671",
+      "name": "Tàu vận tải quân sự Không số (Tàu HQ-671)",
+      "category_slug": "khi-tai-co-gioi-khong-hai-quan",
+      "era_slug": "khang-chien-chong-my",
+      "year_or_period": "1962 – 1975",
+      "origin": "Xưởng đóng tàu Hải Phòng (Việt Nam)",
+      "is_national_treasure": true,
+      "current_location": "Bảo tàng Hải quân (Hải Phòng)",
+      "coordinates": {
+        "lat": 20.818,
+        "lng": 106.682
+      },
+      "specifications": {
+        "length": "31,4 m",
+        "beam": "6,1 m",
+        "hull_material": "Vỏ sắt",
+        "cargo_capacity": "50 – 60 tấn vũ khí",
+        "camouflage": "Cải trang thành tàu đánh cá ngư dân"
+      },
+      "summary": "Con tàu huyền thoại làm nên tuyến vận tải chiến lược 'Đường Hồ Chí Minh trên biển'.",
+      "historical_story": "Thuộc Đoàn 125 Hải quân, tàu HQ-671 không mang số hiệu cố định, thường xuyên thay đổi hình dạng, màu sơn và hải trình trên vùng biển quốc tế để vượt qua sự phong tỏa gắt gao của Hạm đội 7 Hải quân Mỹ, vận chuyển hàng trăm tấn vũ khí chi viện trực tiếp cho chiến trường miền Nam.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-US-014-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-US-014.glb",
+        "audio_guide_url": "/assets/audio/VN-US-014.mp3",
+        "suggested_interaction": "Interactive East Sea Maritime Route Map"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Khoang hàng ngụy trang dưới boong",
+          "description": "Thiết kế hầm hàng kín sức chứa tới 60 tấn vũ khí bên dưới lớp ngụy trang ngư cụ đánh cá.",
+          "position": [
+            0.0,
+            0.5,
+            2.0
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VN-US-015",
+      "slug": "xe-tang-t-54b-so-hieu-843",
+      "name": "Xe tăng T-54B số hiệu 843",
+      "category_slug": "khi-tai-co-gioi-khong-hai-quan",
+      "era_slug": "khang-chien-chong-my",
+      "year_or_period": "30/04/1975",
+      "origin": "Liên Xô viện trợ",
+      "is_national_treasure": true,
+      "current_location": "Bảo tàng Lịch sử Quân sự Việt Nam",
+      "coordinates": {
+        "lat": 10.777,
+        "lng": 106.6953
+      },
+      "specifications": {
+        "weight": "36 tấn",
+        "length": "9,0 m (tính cả nòng pháo)",
+        "width": "3,27 m",
+        "height": "2,40 m",
+        "main_gun": "Pháo rãnh xoắn D-10T2S cỡ nòng 100 mm",
+        "engine": "Động cơ diesel V-55 công suất 580 mã lực",
+        "crew": "4 người"
+      },
+      "summary": "Chiếc xe tăng dẫn đầu đội hình tiến vào Dinh Độc Lập trưa ngày 30/4/1975.",
+      "historical_story": "Thuộc Đại đội 4, Tiểu đoàn 1, Lữ đoàn Xe tăng 203. Trưa ngày 30/4/1975, xe tăng 843 do Đại đội trưởng Bùi Quang Thận chỉ huy đã dẫn đầu đội hình tiến vào Dinh Độc Lập, húc vào cổng phụ trước khi xe tăng 390 húc đổ cổng chính. Đại đội trưởng Bùi Quang Thận đã chạy lên nóc Dinh cắm lá cờ Giải phóng, đánh dấu thời khắc lịch sử thống nhất đất nước.",
+      "media": {
+        "thumbnail_url": "/assets/images/VN-US-015-thumb.jpg",
+        "model_3d_url": "/assets/models/VN-US-015.glb",
+        "audio_guide_url": "/assets/audio/VN-US-015.mp3",
+        "suggested_interaction": "3D Scene + Historical 11:30 AM Audio Archive"
+      },
+      "hotspots": [
+        {
+          "id": "hs-1",
+          "label": "Pháo chính 100mm D-10T2S",
+          "description": "Pháo chính trang bị hệ thống ổn định hai mặt phẳng giúp bắn chính xác ngay cả khi xe đang cơ động.",
+          "position": [
+            0.0,
+            1.45,
+            2.5
+          ]
+        },
+        {
+          "id": "hs-2",
+          "label": "Số hiệu 843 bên hông tháp pháo",
+          "description": "Dấu ấn lịch sử của chiếc xe tăng thuộc Đại đội 4, Lữ đoàn Xe tăng 203.",
+          "position": [
+            1.15,
+            1.45,
+            0.2
+          ]
+        },
+        {
+          "id": "hs-3",
+          "label": "Động cơ Diesel V-55 (580 HP)",
+          "description": "Động cơ 12 xi-lanh chữ V giúp xe vượt địa hình phức tạp và hành quân thần tốc trong Chiến dịch Hồ Chí Minh.",
+          "position": [
+            0.0,
+            0.95,
+            -2.1
+          ]
+        }
+      ]
+    }
+  ]
+}

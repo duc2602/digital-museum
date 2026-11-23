@@ -1,0 +1,338 @@
+% Biên dịch bằng XeLaTeX hoặc LuaLaTeX.
+\documentclass[14pt,a4paper]{extreport}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\usepackage[a4paper,top=2.7cm,bottom=2.5cm,left=3cm,right=2cm,headheight=18pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{listings}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,
+  pdftitle={Báo cáo tiến độ dự án - Nhóm 7},pdfauthor={Nhóm 7}}
+
+\definecolor{navy}{HTML}{17365D}
+\definecolor{teal}{HTML}{168C8C}
+\definecolor{pale}{HTML}{EDF3F8}
+\definecolor{codebg}{HTML}{F5F6F7}
+\titleformat{\chapter}[display]{\bfseries\centering\color{navy}}{\Large CHƯƠNG \thechapter}{0.5ex}{\LARGE}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{0.7em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Báo cáo tiến độ \textendash{} Nhóm 7}
+\fancyhead[R]{\small Công nghệ phần mềm}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\renewcommand{\lstlistingname}{Đoạn mã}
+\lstdefinestyle{code}{backgroundcolor=\color{codebg},basicstyle=\ttfamily\small,keywordstyle=\color{navy}\bfseries,commentstyle=\color{gray},frame=single,rulecolor=\color{gray!40},breaklines=true,columns=fullflexible,showstringspaces=false}
+\lstset{style=code}
+\renewcommand{\arraystretch}{1.2}
+\setlist[itemize]{leftmargin=1.2cm,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.2cm,itemsep=3pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\bfseries\large ĐẠI HỌC ĐÀ NẴNG\\[3pt]
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\[3pt]
+KHOA ĐIỆN TỬ VÀ TRÍ TUỆ NHÂN TẠO\par}
+\vspace{1.2cm}
+\rule{\textwidth}{0.8pt}\par
+\vspace{2.1cm}
+{\Large\bfseries BÁO CÁO TIẾN ĐỘ DỰ ÁN\par}
+\vspace{0.55cm}
+{\LARGE\bfseries HỆ THỐNG QUẢN TRỊ BẢO TÀNG SỐ\par}
+\vspace{0.25cm}
+{\large Digital Museum CMS\par}
+\vspace{0.55cm}
+\rule{0.72\textwidth}{0.6pt}\par
+\vspace{1.4cm}
+{\large\bfseries HỌC PHẦN\par}
+\vspace{0.2cm}
+{\Large Công nghệ phần mềm\par}
+\vspace{1.2cm}
+\begin{tabular}{rl}
+\textbf{Nhóm thực hiện:} & 7 \\
+\textbf{Thành viên:} & Nguyễn Duy Đức \\
+& Trần Nguyễn Bảo Phúc \\
+& Hồ Thanh Khách Nguyên \\
+\end{tabular}
+\vfill
+{\large Đà Nẵng, tháng 11 năm 2026\par}
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+Dự án xây dựng hệ thống quản trị bảo tàng số nhằm hỗ trợ cán bộ lập hồ sơ hiện vật, quản lý tư liệu số, biên tập và xuất bản nội dung cho khách tham quan. Nhóm bắt đầu từ đề bài học phần và bộ slide yêu cầu, chuyển các nhu cầu thành product backlog, thiết kế kiến trúc web/API và triển khai các luồng nghiệp vụ chính.
+
+Tại thời điểm lập báo cáo, repository đã có ứng dụng web, API, cơ sở dữ liệu, kho đa phương tiện, quy trình duyệt và trang nội dung công khai. Hồ sơ kiểm chứng kỹ thuật gần nhất trong repository được cập nhật ngày 07/11/2026. Những đầu việc chưa có kết quả hoặc chưa có minh chứng riêng được nêu ở Chương 5; kết quả kiểm thử được trình bày ở chương cuối.
+
+\chapter{Khởi đầu dự án và yêu cầu}
+\section{Bài toán}
+Bảo tàng cần một nơi tập trung để quản lý hồ sơ hiện vật cùng ảnh, video, âm thanh, tài liệu và các tư liệu liên quan. Nội dung cần được biên tập, kiểm duyệt trước khi công khai; khách tham quan cần tìm được thông tin qua website và mã QR. Dự án chọn chủ đề dữ liệu là lịch sử và quân sự Việt Nam.
+
+\section{Mục tiêu sản phẩm}
+\begin{enumerate}
+\item Cung cấp công cụ cho nhân viên tạo, cập nhật và phân loại hồ sơ hiện vật.
+\item Quản lý tệp tư liệu số, thông tin bản quyền và mối liên hệ giữa tư liệu với hiện vật.
+\item Bảo đảm nội dung đi qua quy trình biên tập, kiểm duyệt và xuất bản có phân quyền.
+\item Cung cấp trải nghiệm tra cứu công khai, tương thích thiết bị di động và hỗ trợ truy cập bằng QR.
+\end{enumerate}
+
+\section{Nguồn và cách hình thành yêu cầu}
+Yêu cầu được tổng hợp từ đề bài học phần và bộ slide \textit{Museum Digital CMS} gồm 10 trang. Nhóm đối chiếu các yêu cầu PB01--PB15 trong slide với phạm vi hiện thực hóa, sau đó mô tả các chức năng chính thành user story và tiêu chí nghiệm thu. Product backlog trong repository được ghi là backlog hạt giống để nhóm tiếp tục sắp thứ tự và điều chỉnh; tài liệu không ghi nhận biên bản phỏng vấn người dùng.
+
+\section{Đối tượng sử dụng}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Y@{}}
+\toprule
+\textbf{Đối tượng} & \textbf{Nhu cầu chính} \\
+\midrule
+Quản trị viên & Quản lý tài khoản, vai trò, phân công và cấu hình hệ thống. \\
+Cán bộ kiểm kê / biên tập viên & Tạo hồ sơ, quản lý tư liệu và soạn nội dung. \\
+Người kiểm duyệt & Kiểm tra nội dung, chấp thuận hoặc trả lại kèm lý do. \\
+Người xuất bản & Đưa nội dung đã duyệt lên website, tạo hoặc tải mã QR. \\
+Khách tham quan & Tìm kiếm và xem thông tin công khai trên website hoặc qua QR. \\
+\bottomrule
+\end{tabularx}
+\caption{Nhóm người dùng và nhu cầu được hệ thống hỗ trợ.}
+\end{table}
+
+\chapter{Product backlog và user story}
+Product backlog ban đầu trong repository gồm 12 user story cho luồng MVP. Các story được trình bày dưới đây theo trình tự nghiệp vụ từ đăng nhập đến tra cứu. Trạng thái phản ánh chức năng hiện có và nội dung kiểm chứng được ghi trong repository; không quy đổi thành phần trăm hoàn thành.
+
+{\small
+\begin{longtable}{@{}p{1.05cm}p{8.1cm}p{4.6cm}@{}}
+\caption{Product backlog MVP và trạng thái hiện tại}\label{tab:backlog}\\
+\toprule
+\textbf{ID} & \textbf{User story} & \textbf{Trạng thái theo hồ sơ dự án} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{User story} & \textbf{Trạng thái theo hồ sơ dự án} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+US01 & Là nhân viên, tôi muốn đăng nhập để sử dụng các chức năng được cấp. & Đã triển khai; luồng phiên đăng nhập được kiểm thử. \\
+US02 & Là quản trị viên, tôi muốn quản lý tài khoản, vai trò và phân công. & Đã triển khai; kiểm tra quyền và thao tác user được kiểm thử. \\
+US03 & Là cán bộ kiểm kê, tôi muốn tạo hồ sơ hiện vật theo cấu trúc thống nhất. & Đã triển khai; hồ sơ và metadata được hỗ trợ. \\
+US04 & Là cán bộ kiểm kê, tôi muốn sửa hồ sơ được giao và biết khi có xung đột cập nhật. & Đã triển khai; có phân công và optimistic locking. \\
+US05 & Là cán bộ, tôi muốn tải ảnh hợp lệ cho hồ sơ hiện vật. & Đã triển khai; mở rộng thêm các loại tư liệu khác. \\
+US06 & Là biên tập viên, tôi muốn soạn và lưu bản nháp nội dung. & Đã triển khai; có nội dung, caption, alt text và thứ tự tư liệu. \\
+US07 & Là biên tập viên, tôi muốn gửi duyệt hoặc rút yêu cầu duyệt. & Đã triển khai; trạng thái chờ duyệt khóa chỉnh sửa. \\
+US08 & Là người kiểm duyệt, tôi muốn chấp thuận hoặc trả lại nội dung. & Đã triển khai; người tạo không tự duyệt, trả lại cần lý do. \\
+US09 & Là người xuất bản, tôi muốn công bố nội dung đã được duyệt. & Đã triển khai; publication quản lý theo phiên bản/ngôn ngữ. \\
+US10 & Là người xuất bản, tôi muốn gỡ nội dung và lưu lại lịch sử. & Đã triển khai; thao tác gỡ có lý do và giữ lịch sử. \\
+US11 & Là người xuất bản, tôi muốn cấp QR ổn định cho nội dung công khai. & Đã triển khai; QR được kiểm tra trong luồng acceptance. \\
+US12 & Là khách tham quan, tôi muốn tìm và xem nội dung hiện vật công khai. & Đã triển khai; có tìm kiếm, bộ lọc và trang chi tiết. \\
+\end{longtable}}
+
+\section{Phạm vi mở rộng theo yêu cầu PB01--PB15}
+Ngoài 12 story MVP, tài liệu đối chiếu slide ghi nhận các yêu cầu mở rộng đã được đưa vào bản hiện tại: video, audio, PDF và GLB; bộ sưu tập/câu chuyện; nhập CSV; nội dung Việt--Anh; so sánh và khôi phục phiên bản; báo cáo truy cập; backup/restore; API và tài liệu OpenAPI. Các nội dung này được đưa vào thiết kế và triển khai; kết quả kiểm chứng tương ứng được tổng hợp ở Chương 6.
+
+\section{Ưu tiên và kế hoạch nhóm}
+Repository có kế hoạch khung 4 sprint trong 8 tuần, nhưng kế hoạch ghi rõ đây là gợi ý, không phải nhật ký những sprint đã hoàn tất. Vì vậy báo cáo trình bày tiến độ theo các giai đoạn công việc và bằng chứng trong mã nguồn, không gán user story cho một sprint hoặc một thành viên khi chưa có biên bản phân công.
+
+\chapter{Thiết kế hệ thống}
+\section{Kiến trúc công nghệ}
+Ứng dụng được tổ chức thành web client, API nghiệp vụ, cơ sở dữ liệu, dịch vụ hàng đợi, kho tệp và worker. Docker Compose được dùng để chạy các dịch vụ trong môi trường phát triển.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Y@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Công nghệ / trách nhiệm} \\
+\midrule
+Web & React, Vite; Nginx phục vụ bản web đã đóng gói. \\
+API & NestJS/TypeScript; xử lý nghiệp vụ, xác thực và phân quyền. \\
+Dữ liệu & PostgreSQL với Prisma; Redis cho hàng đợi. \\
+Tư liệu số & MinIO object storage; worker kiểm tra và xử lý ảnh, video, audio, PDF, GLB. \\
+Môi trường & Docker Compose; Playwright cho kiểm thử giao diện. \\
+\bottomrule
+\end{tabularx}
+\caption{Thành phần kỹ thuật theo cấu hình và tài liệu dự án.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.8cm,
+  every node/.style={font=\small},
+  app/.style={draw=navy,rounded corners,fill=pale,text width=2.55cm,minimum height=1cm,align=center},
+  svc/.style={draw=teal,rounded corners,fill=teal!7,text width=2.45cm,minimum height=0.9cm,align=center},
+  arrow/.style={-{Stealth[length=2.3mm]},thick,draw=navy}]
+\node[app] (visitor) {Khách tham quan\\Website / QR};
+\node[app,right=of visitor] (web) {Giao diện\\React / Vite};
+\node[app,right=of web] (api) {API\\NestJS};
+\node[svc,below left=1.0cm and 0.15cm of api] (db) {PostgreSQL\\Prisma};
+\node[svc,below=1.0cm of api] (queue) {Redis\\Hàng đợi};
+\node[app,below right=1.0cm and 0.15cm of api] (worker) {Worker\\Xử lý tư liệu};
+\node[svc,below=of worker] (storage) {MinIO\\Lưu trữ tệp};
+\draw[arrow] (visitor) -- (web);
+\draw[arrow] (web) -- (api);
+\draw[arrow] (api) -- (db);
+\draw[arrow] (api) -- (queue);
+\draw[arrow] (queue) -- (worker);
+\draw[arrow] (worker) -- (storage);
+\draw[arrow] (api.east) -- ++(0.45,0) |- (storage.east);
+\end{tikzpicture}
+\caption{Kiến trúc mức thành phần của hệ thống.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Quy trình biên tập và xuất bản}
+Nội dung chỉ được công khai sau khi hoàn tất các bước biên tập, kiểm duyệt và xuất bản. Quyền hạn được kiểm tra ở API; bản chờ duyệt bị khóa, còn nội dung đã duyệt muốn sửa phải tạo phiên bản nháp mới.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm,
+  every node/.style={font=\footnotesize},
+  step/.style={draw=navy,rounded corners,fill=pale,text width=2.35cm,minimum height=1cm,align=center},
+  arrow/.style={-{Stealth[length=2.2mm]},thick,draw=teal}]
+\node[step] (edit) {Biên tập viên\\Tạo / sửa nháp};
+\node[step,right=of edit] (submit) {Gửi duyệt\\Khóa phiên bản};
+\node[step,right=of submit] (review) {Kiểm duyệt viên\\Duyệt / trả lại};
+\node[step,right=of review] (publish) {Người xuất bản\\Công bố / tạo QR};
+\draw[arrow] (edit) -- (submit);
+\draw[arrow] (submit) -- (review);
+\draw[arrow] (review) -- node[above,font=\scriptsize]{chấp thuận} (publish);
+\draw[arrow] (review.south) -- ++(0,-0.35) -| node[pos=0.25,below,font=\scriptsize]{cần chỉnh sửa} (edit.south);
+\end{tikzpicture}
+\caption{Luồng xử lý nội dung từ bản nháp đến công khai.}
+\label{fig:workflow}
+\end{figure}
+
+\chapter{Kết quả triển khai đến hiện tại}
+\section{Các phần đã xây dựng}
+\begin{enumerate}
+\item \textbf{Nền tảng và dữ liệu:} monorepo web/API; cấu hình Docker Compose, PostgreSQL, Redis và MinIO.
+\item \textbf{Tài khoản và phân quyền:} đăng nhập, quản lý tài khoản/role, phân công; kiểm tra quyền ở backend và ghi audit event.
+\item \textbf{Hồ sơ bảo tàng:} hồ sơ hiện vật, danh mục, metadata lịch sử--quân sự, lưu phiên bản và xử lý xung đột cập nhật.
+\item \textbf{Biên tập và xuất bản:} nháp Việt/Anh, gửi duyệt, trả lại, duyệt, xuất bản/gỡ, lưu lịch sử và cấp QR.
+\item \textbf{Kho tư liệu số:} quản lý ảnh, video, âm thanh, PDF và GLB; xử lý/kiểm tra tệp qua worker.
+\item \textbf{Trải nghiệm khách tham quan:} tìm kiếm/lọc, trang chi tiết, nội dung song ngữ, bộ sưu tập/câu chuyện, chế độ trưng bày.
+\item \textbf{Nhập liệu và báo cáo:} CSV có xem trước và lỗi theo dòng; thống kê lượt đọc, lượt mở URL QR và loại tư liệu.
+\item \textbf{Vận hành:} có hướng dẫn chạy demo, seed dữ liệu, sao lưu định kỳ và phục hồi thử trong môi trường cách ly.
+\end{enumerate}
+
+\section{Mốc tiến triển theo sản phẩm}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm}Y@{}}
+\toprule
+\textbf{Giai đoạn} & \textbf{Kết quả hiện có} \\
+\midrule
+Phân tích yêu cầu & Đề bài và bộ slide được đối chiếu; chủ đề và phạm vi nghiệp vụ được mô tả trong tài liệu. \\
+Product backlog & Có 12 user story MVP, tiêu chí nghiệm thu cốt lõi và bảng đối chiếu PB01--PB15. \\
+Thiết kế & Có tài liệu kiến trúc/ADR, API contract, workflow, schema dữ liệu và cấu hình môi trường. \\
+Phát triển & Các luồng quản trị, lưu trữ, kiểm duyệt và công khai được tích hợp trong ứng dụng. \\
+Vận hành demo & Có Docker Compose, hướng dẫn demo, backup và restore-check. \\
+\bottomrule
+\end{tabularx}
+\caption{Tiến trình sản phẩm theo dấu vết trong repository; không phải lịch phân công sprint.}
+\end{table}
+
+\section{Đoạn mã vận hành}
+Lệnh khởi chạy được khai báo trong package scripts và gọi Docker Compose để dựng/chạy môi trường phát triển:
+\begin{lstlisting}[caption={Khởi chạy hệ thống phát triển}]
+pnpm start
+\end{lstlisting}
+Theo README, sau khi stack khởi động, giao diện web khả dụng tại cổng 8080 và API health check tại \texttt{/health}.
+
+\chapter{Công việc còn lại}
+Các mục dưới đây là phần chưa có kết quả trong hồ sơ kiểm chứng hoặc cần nhóm xác nhận trước khi nghiệm thu:
+\begin{enumerate}
+\item \textbf{CI trên GitHub:} tài liệu kiểm chứng cho biết CI chưa được chạy trên GitHub. Cần xác nhận repository/nhánh chính và lưu kết quả workflow.
+\item \textbf{Kiểm chứng bản nộp:} kết quả đang có mang ngày 07/11/2026. Cần chạy lại build, test, lint và demo trên đúng commit cuối cùng sẽ nộp.
+\item \textbf{Phân công thành viên:} repository chưa ghi rõ đóng góp theo từng người. Nhóm cần cập nhật backlog/biên bản: người thực hiện, người review và người kiểm thử.
+\item \textbf{Chốt yêu cầu công nghệ:} tài liệu dự án ghi nhận khác biệt giữa đề bài ban đầu đề cập Python và ứng dụng hiện dùng NestJS/TypeScript. Cần xác nhận với giảng viên.
+\item \textbf{Nguồn tư liệu:} kiểm tra lại xuất xứ, quyền sử dụng và độ chính xác của tư liệu lịch sử minh họa trước khi dùng chính thức.
+\item \textbf{Môi trường triển khai:} hồ sơ hiện có tập trung vào môi trường demo local; chưa có bằng chứng triển khai production và nghiệm thu trên môi trường đó.
+\end{enumerate}
+
+\chapter{Kiểm thử và đánh giá}
+Chương này trình bày kết quả kiểm chứng gần nhất đã được lưu trong \texttt{docs/verification.md} (ngày 07/11/2026). Các số liệu dưới đây là kết quả của môi trường demo, không phải cam kết cho môi trường production.
+
+\section{Kiểm thử chức năng và chất lượng}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{4cm}p{2.7cm}Y@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Kết quả} & \textbf{Phạm vi} \\
+\midrule
+Build và lint & Đạt & API/web build thành công; lint không có lỗi hoặc cảnh báo theo tài liệu. \\
+Kiểm thử tự động & 19 test / 8 tệp & Kết quả của lệnh \texttt{pnpm test}. \\
+API end-to-end & 2 test & Luồng API tích hợp đạt. \\
+Playwright & 16 test & Chromium và Microsoft Edge; viewport 360$\times$800 và 1366$\times$900. \\
+Acceptance & Đạt & Phân quyền, tải tư liệu, workflow, publication, QR, tìm kiếm và gỡ xuất bản trên dịch vụ kiểm thử. \\
+\bottomrule
+\end{tabularx}
+\caption{Tóm tắt kết quả kiểm thử được lưu trong repository.}
+\label{tab:testing}
+\end{table}
+
+\section{Đo tải và phục hồi}
+Phép đo tìm kiếm sử dụng 1.000 publication thử nghiệm, 20 client đồng thời và thời lượng 300 giây. Hệ thống xử lý 82.903 yêu cầu, không có lỗi; p95 là 112 ms, thấp hơn mục tiêu 2 giây trong cấu hình đo.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\foreach \x/\metricname/\metricvalue/\metricnote/\metriccolor in {
+  0/{Yêu cầu}/{82.903}/{trong 300 giây}/blue,
+  4.25/{Lỗi}/{0}/{trong phép đo}/teal,
+  8.5/{Độ trễ p95}/{112 ms}/{20 client đồng thời}/orange}{
+  \draw[rounded corners,fill=\metriccolor!7,draw=\metriccolor!65!black,line width=0.8pt] (\x,0) rectangle +(3.6,2.1);
+  \node[text=\metriccolor!65!black,font=\bfseries] at (\x+1.8,1.65) {\metricname};
+  \node[text=navy,font=\bfseries\Large] at (\x+1.8,1.0) {\metricvalue};
+  \node[text=gray] at (\x+1.8,0.35) {\metricnote};
+}
+\end{tikzpicture}
+\caption{Số liệu phép đo tải tìm kiếm công khai.}
+\label{fig:load}
+\end{figure}
+
+Backup cơ sở dữ liệu và object storage đã được phục hồi vào môi trường tạm cách ly. Tài liệu ghi nhận checksum và số lượng bản ghi/tệp được đối chiếu đạt; thời gian diễn tập là 4,137 giây.
+
+\chapter*{Kết luận}
+\addcontentsline{toc}{chapter}{Kết luận}
+Dự án đã đi từ việc xác định bài toán bảo tàng số và lập backlog, qua thiết kế kiến trúc, đến xây dựng các luồng quản trị và phục vụ nội dung công khai. Repository hiện có bằng chứng cho thấy các chức năng chính đã được triển khai và kiểm thử tại môi trường demo. Trước khi nghiệm thu, nhóm cần chốt các đầu việc còn lại ở Chương 5 và chạy lại kiểm chứng trên phiên bản bàn giao.
+
+\chapter*{Tài liệu tham khảo}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{enumerate}
+\item Đề bài học phần và bộ slide \textit{Museum Digital CMS}, 10 trang.
+\item Repository dự án: \textit{README.md}, \textit{docs/agile/product-backlog.md}, \textit{docs/powerpoint-coverage.md}.
+\item Repository dự án: \textit{docs/agile/sprint-plan.md}, \textit{docs/agile/README.md}.
+\item Repository dự án: \textit{docs/verification.md}, kết quả kiểm chứng cập nhật ngày 07/11/2026.
+\item Trường Đại học Bách khoa -- Đại học Đà Nẵng, danh bạ đơn vị: \url{https://dut.udn.vn/Danhba/id/45}.
+\end{enumerate}
+
+\end{document}
+
