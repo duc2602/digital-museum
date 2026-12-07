@@ -62,6 +62,7 @@ test('admin can open the new editing workspace at mobile and desktop sizes', asy
   await expect(page.getByRole('heading',{name:'Kho tài nguyên số',exact:true})).toBeVisible()
   await page.getByLabel('Loại tài nguyên',{exact:true}).selectOption('MODEL')
   await expect(page.locator('.resource-card')).toHaveCount(1)
+  await page.locator('model-viewer').scrollIntoViewIfNeeded()
   await expect(page.locator('model-viewer')).toHaveJSProperty('loaded',true,{timeout:20000})
   await page.getByRole('button',{name:'Thông tin tài nguyên',exact:true}).click()
   await expect(page.getByRole('dialog')).toBeVisible()
