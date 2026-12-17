@@ -1,5 +1,5 @@
 name: Bug report
-about: Ghi lỗi có thể tái hiện
+description: Ghi lỗi có thể tái hiện
 title: "[Bug]: "
 labels: [bug]
 body:
