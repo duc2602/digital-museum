@@ -1,7 +1,8 @@
 packages:
   - apps/web
   - apps/api
-
+overrides:
+  ora: 5.4.1
 allowBuilds:
   '@prisma/client': true
   '@scarf/scarf': false
